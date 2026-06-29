@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Para el texto de las pestañas (TabLayout) -->
+    <style name="TabTextMono" parent="TextAppearance.Design.Tab">
+        <item name="fontFamily">@font/share_tech_mono</item>
+        <item name="android:textSize">10sp</item>
+        <item name="textAllCaps">true</item>
+        <item name="android:letterSpacing">0.08</item>
+    </style>
+
+    <!-- Para el Chip de filtro -->
+    <style name="Widget.Material3.Chip.Filter" parent="Widget.Material3.Chip.Filter" tools:ignore="ResourceCycle">
+        <item name="chipSurfaceColor">@color/cv_surface</item>
+        <item name="chipStrokeColor">@color/cv_border</item>
+        <item name="android:textColor">@color/cv_muted</item>
+        <item name="chipStrokeWidth">1dp</item>
+        <!-- El estilo base de Material3 ya tiene el estilo Filter -->
+    </style>
+
+    <!-- Para el avatar circular -->
+    <style name="CircleShape" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">50%</item>
+    </style>
+</resources>

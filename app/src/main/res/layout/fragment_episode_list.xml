@@ -1,0 +1,319 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    fragment_episode_list.xml
+    Pantalla de episodios de una serie.
+    Muestra: info de serie, pestañas de temporada, lista de episodios, panel URL.
+-->
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/cv_bg">
+
+    <!-- ══ BARRA INFO DE LA SERIE ══ -->
+    <LinearLayout
+        android:id="@+id/llSeriesInfoBar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:background="@color/cv_surface"
+        android:padding="14dp"
+        android:gravity="center_vertical">
+
+        <!-- Icono emoji / portada -->
+        <TextView
+            android:id="@+id/tvSeriesIconBar"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:gravity="center"
+            android:textSize="26sp"
+            android:background="@color/cv_panel"
+            android:layout_marginEnd="14dp" />
+
+        <!-- Info texto -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/tvSeriesNameBar"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/nombre_de_la_serie"
+                android:textColor="@color/cv_text"
+                android:textSize="13sp"
+                android:fontFamily="@font/orbitron_bold"
+                android:letterSpacing="0.12"
+                android:maxLines="1"
+                android:ellipsize="end" />
+
+            <!-- Meta: año · temporadas · episodios · duración -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_marginTop="4dp">
+
+                <TextView
+                    android:id="@+id/tvYear"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/año"
+                    android:textColor="@color/cv_cyan"
+                    android:textSize="10sp"
+                    android:fontFamily="@font/share_tech_mono"
+                    android:layout_marginEnd="10dp" />
+
+                <TextView
+                    android:id="@+id/tvTotalSeasons"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/temporada"
+                    android:textColor="@color/cv_cyan"
+                    android:textSize="10sp"
+                    android:fontFamily="@font/share_tech_mono"
+                    android:layout_marginEnd="10dp" />
+
+                <TextView
+                    android:id="@+id/tvTotalEps"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="10 EP"
+                    android:textColor="@color/cv_cyan"
+                    android:textSize="10sp"
+                    android:fontFamily="@font/share_tech_mono"
+                    android:layout_marginEnd="10dp" />
+
+                <TextView
+                    android:id="@+id/tvAvgDuration"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="~24 MIN"
+                    android:textColor="@color/cv_cyan"
+                    android:textSize="10sp"
+                    android:fontFamily="@font/share_tech_mono" />
+
+            </LinearLayout>
+
+        </LinearLayout>
+
+        <!-- Barra de progreso general -->
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:gravity="end"
+            android:layout_marginStart="12dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="PROGRESO"
+                android:textColor="@color/cv_muted"
+                android:textSize="9sp"
+                android:fontFamily="@font/share_tech_mono"
+                android:layout_marginBottom="4dp" />
+
+            <ProgressBar
+                android:id="@+id/pbOverallProgress"
+                style="@style/Widget.AppCompat.ProgressBar.Horizontal"
+                android:layout_width="90dp"
+                android:layout_height="4dp"
+                android:max="100"
+                android:progress="40"
+                android:progressTint="@color/cv_green"
+                android:progressBackgroundTint="@color/cv_border" />
+
+            <TextView
+                android:id="@+id/tvProgressLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="4 / 10"
+                android:textColor="@color/cv_green"
+                android:textSize="10sp"
+                android:fontFamily="@font/share_tech_mono"
+                android:layout_gravity="end"
+                android:layout_marginTop="3dp" />
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+    <!-- Divisor -->
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="@color/cv_border" />
+
+    <!-- ══ PESTAÑAS DE TEMPORADAS ══ -->
+    <com.google.android.material.tabs.TabLayout
+        android:id="@+id/tabLayoutSeasons"
+        android:layout_width="match_parent"
+        android:layout_height="46dp"
+        android:background="@color/cv_surface"
+        app:tabTextColor="@color/cv_muted"
+        app:tabSelectedTextColor="@color/cv_cyan"
+        app:tabIndicatorColor="@color/cv_cyan"
+        app:tabIndicatorHeight="2dp"
+        app:tabTextAppearance="@style/TabTextMono"
+        app:tabMode="scrollable"
+        app:tabGravity="start"
+        app:tabPaddingStart="8dp"
+        app:tabPaddingEnd="8dp" />
+
+    <!-- Divisor -->
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="@color/cv_border" />
+
+    <!-- ══ HEADER EPISODIOS + FILTROS ══ -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp"
+        android:paddingTop="12dp"
+        android:paddingBottom="8dp">
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="EPISODIOS"
+            android:textColor="@color/cv_text"
+            android:textSize="12sp"
+            android:fontFamily="@font/orbitron_bold"
+            android:letterSpacing="0.15" />
+
+        <!-- Filtros: TODOS / SIN VER / VISTOS -->
+        <com.google.android.material.chip.ChipGroup
+            android:id="@+id/chipGroupFilter"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            app:singleSelection="true"
+            app:selectionRequired="true">
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chipAll"
+                android:layout_width="wrap_content"
+                android:layout_height="30dp"
+                android:text="@string/todos_los_epis"
+                android:textSize="9sp"
+                android:fontFamily="@font/share_tech_mono"
+                android:checked="true"
+                style="@style/Widget.Material3.Chip.Filter" />
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chipUnwatched"
+                android:layout_width="wrap_content"
+                android:layout_height="30dp"
+                android:text="@string/epis_sin_ver"
+                android:textSize="9sp"
+                android:fontFamily="@font/share_tech_mono"
+                style="@style/Widget.Material3.Chip.Filter" />
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chipWatched"
+                android:layout_width="wrap_content"
+                android:layout_height="30dp"
+                android:text="@string/epis_vistos"
+                android:textSize="9sp"
+                android:fontFamily="@font/share_tech_mono"
+                style="@style/Widget.Material3.Chip.Filter" />
+
+        </com.google.android.material.chip.ChipGroup>
+
+    </LinearLayout>
+
+    <!-- ══ LISTA DE EPISODIOS ══ -->
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rvEpisodes"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:paddingStart="12dp"
+        android:paddingEnd="12dp"
+        android:paddingTop="4dp"
+        android:paddingBottom="8dp"
+        android:clipToPadding="false"
+        app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager" />
+
+    <!-- Divisor -->
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="@color/cv_border" />
+
+    <!-- ══ PANEL PEGAR URL ══ -->
+    <LinearLayout
+        android:id="@+id/llUrlPanel"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:background="@color/cv_surface"
+        android:padding="12dp"
+        android:gravity="center_vertical">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="URL EP ›"
+            android:textColor="@color/cv_magenta"
+            android:textSize="11sp"
+            android:fontFamily="@font/share_tech_mono"
+            android:letterSpacing="0.08"
+            android:layout_marginEnd="10dp" />
+
+        <EditText
+            android:id="@+id/etEpisodeUrl"
+            android:layout_width="0dp"
+            android:layout_height="40dp"
+            android:layout_weight="1"
+            android:background="@drawable/bg_input"
+            android:hint="@string/pegar_enlace_del_episodio_mp4_m3u8_mpd"
+            android:textColor="@color/cv_cyan"
+            android:textSize="11sp"
+            android:fontFamily="@font/share_tech_mono"
+            android:paddingStart="12dp"
+            android:paddingEnd="12dp"
+            android:inputType="textUri"
+            android:maxLines="1"
+            android:imeOptions="actionGo" />
+
+        <Button
+            android:id="@+id/btnPlayUrl"
+            android:layout_width="wrap_content"
+            android:layout_height="40dp"
+            android:text="PLAY"
+            android:textColor="@color/cv_bg"
+            android:textSize="10sp"
+            android:fontFamily="@font/share_tech_mono"
+            android:backgroundTint="@color/cv_cyan"
+            android:paddingStart="14dp"
+            android:paddingEnd="14dp"
+            android:layout_marginStart="8dp" />
+
+        <Button
+            android:id="@+id/btnAssignUrl"
+            android:layout_width="wrap_content"
+            android:layout_height="40dp"
+            android:text="ASIGNAR"
+            android:textColor="@color/cv_amber"
+            android:textSize="10sp"
+            android:fontFamily="@font/share_tech_mono"
+            android:backgroundTint="@android:color/transparent"
+            android:strokeColor="@color/cv_amber"
+            android:paddingStart="12dp"
+            android:paddingEnd="12dp"
+            android:layout_marginStart="6dp" />
+
+    </LinearLayout>
+
+</LinearLayout>

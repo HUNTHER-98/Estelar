@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Fondo degradado para overlays sobre miniaturas de episodios.
+    Simula el efecto "vignette" o degradado oscuro desde la esquina superior izquierda.
+    Útil para colocar encima de un ImageView y darle un look cyberpunk.
+-->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <gradient
+        android:startColor="#80000000"
+        android:endColor="#00000000"
+        android:angle="135" />
+</shape>

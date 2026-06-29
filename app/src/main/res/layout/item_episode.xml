@@ -1,0 +1,193 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    item_episode.xml
+    Tarjeta de un episodio en la lista.
+    Estados: normal / reproduciendo (playing) / visto (watched)
+    El estado se aplica programáticamente cambiando colores y visibilidades.
+-->
+<androidx.cardview.widget.CardView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/cardEpisode"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="6dp"
+    app:cardBackgroundColor="@color/cv_surface"
+    app:cardCornerRadius="0dp"
+    app:cardElevation="0dp"
+    app:strokeWidth="1dp"
+    app:strokeColor="@color/cv_border">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:padding="10dp">
+
+        <!-- ── NÚMERO DE EPISODIO ── -->
+        <TextView
+            android:id="@+id/tvEpNumber"
+            android:layout_width="36dp"
+            android:layout_height="wrap_content"
+            android:text="01"
+            android:textColor="@color/cv_border"
+            android:textSize="16sp"
+            android:fontFamily="@font/orbitron_bold"
+            android:gravity="center"
+            android:layout_marginEnd="10dp" />
+
+        <!-- ── MINIATURA ── -->
+        <FrameLayout
+            android:layout_width="90dp"
+            android:layout_height="54dp"
+            android:layout_marginEnd="12dp">
+
+            <!-- Imagen de fondo / thumbnail -->
+            <ImageView
+                android:id="@+id/ivEpThumbnail"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:scaleType="centerCrop"
+                android:background="@color/cv_panel" />
+
+            <!-- Overlay oscuro sobre la imagen -->
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="@drawable/bg_thumb_overlay" />
+
+            <!-- Icono PLAY al centro (visible en hover / siempre) -->
+            <ImageView
+                android:id="@+id/ivPlayOverlay"
+                android:layout_width="28dp"
+                android:layout_height="28dp"
+                android:layout_gravity="center"
+                android:src="@drawable/ic_play_circle"
+                app:tint="@color/cv_cyan"
+                android:alpha="0.85" />
+
+            <!-- Badge "▶ NOW" cuando está reproduciendo -->
+            <TextView
+                android:id="@+id/tvPlayingBadge"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="top|end"
+                android:layout_margin="4dp"
+                android:text="▶ NOW"
+                android:textColor="@color/cv_magenta"
+                android:textSize="8sp"
+                android:fontFamily="@font/share_tech_mono"
+                android:background="@drawable/bg_badge_magenta"
+                android:paddingStart="4dp"
+                android:paddingEnd="4dp"
+                android:paddingTop="2dp"
+                android:paddingBottom="2dp"
+                android:visibility="gone" />
+
+            <!-- Check de visto -->
+            <TextView
+                android:id="@+id/tvWatchedMark"
+                android:layout_width="16dp"
+                android:layout_height="16dp"
+                android:layout_gravity="top|end"
+                android:layout_margin="4dp"
+                android:text="✓"
+                android:textColor="@color/cv_bg"
+                android:textSize="9sp"
+                android:gravity="center"
+                android:background="@drawable/bg_dot_green"
+                android:visibility="gone" />
+
+        </FrameLayout>
+
+        <!-- ── INFORMACIÓN DEL EPISODIO ── -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/tvEpTitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Título del episodio"
+                android:textColor="@color/cv_text"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                android:fontFamily="@font/rajdhani_bold"
+                android:maxLines="1"
+                android:ellipsize="end" />
+
+            <TextView
+                android:id="@+id/tvEpDescription"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Descripción corta del episodio..."
+                android:textColor="@color/cv_muted"
+                android:textSize="11sp"
+                android:fontFamily="@font/rajdhani_regular"
+                android:maxLines="1"
+                android:ellipsize="end"
+                android:layout_marginTop="2dp" />
+
+            <!-- Barra de progreso de reproducción -->
+            <ProgressBar
+                android:id="@+id/pbEpProgress"
+                style="@style/Widget.AppCompat.ProgressBar.Horizontal"
+                android:layout_width="match_parent"
+                android:layout_height="2dp"
+                android:layout_marginTop="6dp"
+                android:max="100"
+                android:progress="0"
+                android:progressTint="@color/cv_cyan"
+                android:progressBackgroundTint="@color/cv_border" />
+
+        </LinearLayout>
+
+        <!-- ── META DERECHA (duración + formato) ── -->
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:gravity="end"
+            android:layout_marginStart="10dp">
+
+            <TextView
+                android:id="@+id/tvEpDuration"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="24:00"
+                android:textColor="@color/cv_muted"
+                android:textSize="11sp"
+                android:fontFamily="@font/share_tech_mono" />
+
+            <TextView
+                android:id="@+id/tvEpFormat"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="MP4"
+                android:textColor="@color/cv_muted"
+                android:textSize="9sp"
+                android:fontFamily="@font/share_tech_mono"
+                android:background="@drawable/bg_format_badge"
+                android:paddingStart="5dp"
+                android:paddingEnd="5dp"
+                android:paddingTop="2dp"
+                android:paddingBottom="2dp"
+                android:layout_marginTop="5dp" />
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+    <!-- Borde izquierdo de acento (color cambia según estado) -->
+    <View
+        android:id="@+id/viewAccentBar"
+        android:layout_width="3dp"
+        android:layout_height="match_parent"
+        android:background="@color/cv_cyan"
+        android:visibility="invisible" />
+
+</androidx.cardview.widget.CardView>

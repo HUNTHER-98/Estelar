@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    item_season_row.xml
+    Fila de una temporada dentro de una serie expandida.
+    Al tocar navega a fragment_episode_list.xml
+-->
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/seasonRowRoot"
+    android:layout_width="match_parent"
+    android:layout_height="48dp"
+    android:orientation="horizontal"
+    android:gravity="center_vertical"
+    android:paddingStart="32dp"
+    android:paddingEnd="16dp"
+    android:background="?attr/selectableItemBackground"
+    android:clickable="true"
+    android:focusable="true">
+
+    <!-- Punto indicador activo/inactivo -->
+    <View
+        android:id="@+id/viewSeasonDot"
+        android:layout_width="7dp"
+        android:layout_height="7dp"
+        android:background="@drawable/bg_dot_inactive"
+        android:layout_marginEnd="12dp" />
+
+    <!-- Nombre de la temporada -->
+    <TextView
+        android:id="@+id/tvSeasonLabel"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:text="TEMPORADA 1"
+        android:textColor="@color/cv_muted"
+        android:textSize="11sp"
+        android:fontFamily="@font/share_tech_mono"
+        android:letterSpacing="0.08" />
+
+    <!-- Cantidad de episodios -->
+    <TextView
+        android:id="@+id/tvEpCount"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="10 ep"
+        android:textColor="@color/cv_muted"
+        android:textSize="10sp"
+        android:fontFamily="@font/share_tech_mono"
+        android:layout_marginEnd="10dp" />
+
+    <!-- Progreso: "4/10" o "✓" si está completa -->
+    <TextView
+        android:id="@+id/tvSeasonProgress"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="4/10"
+        android:textColor="@color/cv_green"
+        android:textSize="10sp"
+        android:fontFamily="@font/share_tech_mono" />
+
+</LinearLayout>

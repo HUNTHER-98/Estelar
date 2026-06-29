@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    item_series_header.xml
+    Cabecera de cada serie en la lista principal.
+    Al tocar expande/colapsa la lista de temporadas.
+-->
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/seriesHeaderRoot"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:background="@color/cv_surface">
+
+    <!-- ── FILA HEADER ── -->
+    <LinearLayout
+        android:id="@+id/llSeriesHeader"
+        android:layout_width="match_parent"
+        android:layout_height="64dp"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp"
+        android:background="?attr/selectableItemBackground"
+        android:clickable="true"
+        android:focusable="true">
+
+        <!-- Icono / miniatura de la serie -->
+        <ImageView
+            android:id="@+id/ivSeriesIcon"
+            android:layout_width="42dp"
+            android:layout_height="42dp"
+            android:scaleType="centerCrop"
+            android:background="@color/cv_panel"
+            android:layout_marginEnd="12dp" />
+
+        <!-- Info texto -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/tvSeriesName"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Nombre de la serie"
+                android:textColor="@color/cv_text"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                android:fontFamily="@font/rajdhani_bold"
+                android:maxLines="1"
+                android:ellipsize="end" />
+
+            <TextView
+                android:id="@+id/tvSeriesMeta"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="2 temporadas · 18 ep"
+                android:textColor="@color/cv_muted"
+                android:textSize="10sp"
+                android:fontFamily="@font/share_tech_mono"
+                android:layout_marginTop="3dp" />
+
+        </LinearLayout>
+
+        <!-- Flecha expand/collapse -->
+        <ImageView
+            android:id="@+id/ivArrow"
+            android:layout_width="16dp"
+            android:layout_height="16dp"
+            android:src="@drawable/ic_arrow_right"
+            app:tint="@color/cv_muted"
+            android:layout_marginStart="8dp" />
+
+    </LinearLayout>
+
+    <!-- Divisor inferior -->
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="@color/cv_border" />
+
+    <!-- ── SUB-LISTA DE TEMPORADAS (visible cuando está expandida) ── -->
+    <LinearLayout
+        android:id="@+id/llSeasonsContainer"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:visibility="gone"
+        android:background="@color/cv_bg"
+        android:paddingTop="4dp"
+        android:paddingBottom="8dp">
+
+        <!--
+            Aquí se inflan dinámicamente items item_season_row.xml
+            por cada temporada disponible.
+            El adaptador añade vistas hijas a este LinearLayout.
+        -->
+
+    </LinearLayout>
+
+</LinearLayout>

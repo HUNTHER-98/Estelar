@@ -1,0 +1,11 @@
+<resources>
+    <string name="app_name">Estelar</string>
+    <string name="pegar_enlace_del_episodio_mp4_m3u8_mpd">Pegar enlace del episodio (mp4, m3u8, mpd)...</string>
+    <string name="nombre_de_la_serie">NOMBRE DE LA SERIE</string>
+    <string name="año">2022</string>
+    <string name="temporada">1 TEMPORADA</string>
+    <string name="todos_los_epis">TODOS</string>
+    <string name="epis_sin_ver">SIN VER</string>
+    <string name="epis_vistos">VISTOS</string>
+    <string name="ej_cyberpunk_edgerunners">Ej: Cyberpunk Edgerunners</string>
+</resources>

@@ -1,0 +1,423 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    fragment_player.xml
+    Pantalla del reproductor de video.
+    Contiene: PlayerView de ExoPlayer + controles custom + info del episodio + URL bar.
+    Se navega aquí al tocar un episodio o al pulsar PLAY en el URL panel.
+-->
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/cv_bg"
+    android:keepScreenOn="true">
+
+    <!-- ══ VIDEO PLAYER ══ -->
+    <!--
+        PlayerView es la vista oficial de ExoPlayer/Media3.
+        Desactivamos los controles por defecto (use_controller=false)
+        porque usamos controles custom debajo.
+    -->
+    <androidx.media3.ui.PlayerView
+        android:id="@+id/playerView"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintDimensionRatio="16:9"
+        app:use_controller="false"
+        app:resize_mode="fit"
+        android:background="@android:color/black" />
+
+    <!-- Esquinas decorativas (estilo cyberpunk) -->
+    <View android:id="@+id/cornerTL"
+        android:layout_width="22dp" android:layout_height="22dp"
+        android:background="@drawable/corner_tl_cyan"
+        app:layout_constraintTop_toTopOf="@id/playerView"
+        app:layout_constraintStart_toStartOf="@id/playerView"
+        android:layout_margin="10dp" />
+
+    <View android:id="@+id/cornerTR"
+        android:layout_width="22dp" android:layout_height="22dp"
+        android:background="@drawable/corner_tr_cyan"
+        app:layout_constraintTop_toTopOf="@id/playerView"
+        app:layout_constraintEnd_toEndOf="@id/playerView"
+        android:layout_margin="10dp" />
+
+    <View android:id="@+id/cornerBL"
+        android:layout_width="22dp" android:layout_height="22dp"
+        android:background="@drawable/corner_bl_cyan"
+        app:layout_constraintBottom_toBottomOf="@id/playerView"
+        app:layout_constraintStart_toStartOf="@id/playerView"
+        android:layout_marginStart="10dp"
+        android:layout_marginBottom="50dp" />
+
+    <View android:id="@+id/cornerBR"
+        android:layout_width="22dp" android:layout_height="22dp"
+        android:background="@drawable/corner_br_cyan"
+        app:layout_constraintBottom_toBottomOf="@id/playerView"
+        app:layout_constraintEnd_toEndOf="@id/playerView"
+        android:layout_marginEnd="10dp"
+        android:layout_marginBottom="50dp" />
+
+    <!-- Badge "NOW PLAYING · SERIE · T1 EP04" -->
+    <LinearLayout
+        android:id="@+id/llNowPlayingBadge"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingStart="44dp"
+        android:paddingTop="12dp"
+        app:layout_constraintTop_toTopOf="@id/playerView"
+        app:layout_constraintStart_toStartOf="@id/playerView">
+
+        <TextView
+            android:id="@+id/tvNowSeriesName"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="ESTELAR: EDGERUNNERS"
+            android:textColor="@color/cv_muted"
+            android:textSize="10sp"
+            android:fontFamily="@font/share_tech_mono"
+            android:letterSpacing="0.15" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text=" › "
+            android:textColor="@color/cv_muted"
+            android:textSize="10sp"
+            android:fontFamily="@font/share_tech_mono" />
+
+        <TextView
+            android:id="@+id/tvNowEpLabel"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="T1 · EP 04 — David Martinez"
+            android:textColor="@color/cv_cyan"
+            android:textSize="10sp"
+            android:fontFamily="@font/share_tech_mono"
+            android:letterSpacing="0.08" />
+
+    </LinearLayout>
+
+    <!-- ══ CONTROLES DEL PLAYER ══ -->
+    <LinearLayout
+        android:id="@+id/llPlayerControls"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:background="@drawable/bg_controls_gradient"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp"
+        android:paddingTop="24dp"
+        android:paddingBottom="10dp"
+        app:layout_constraintBottom_toBottomOf="@id/playerView"
+        app:layout_constraintStart_toStartOf="@id/playerView"
+        app:layout_constraintEnd_toEndOf="@id/playerView">
+
+        <!-- Barra de progreso -->
+        <SeekBar
+            android:id="@+id/seekBar"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:max="100"
+            android:progress="52"
+            android:progressTint="@color/cv_cyan"
+            android:thumbTint="@color/cv_cyan"
+            android:progressBackgroundTint="@color/cv_border"
+            android:layout_marginBottom="6dp" />
+
+        <!-- Fila de controles -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+
+            <!-- Episodio anterior -->
+            <ImageButton
+                android:id="@+id/btnPrevEp"
+                android:layout_width="36dp"
+                android:layout_height="36dp"
+                android:src="@drawable/ic_skip_previous"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                app:tint="@color/cv_muted"
+                android:contentDescription="Episodio anterior" />
+
+            <!-- Retroceder 10s -->
+            <ImageButton
+                android:id="@+id/btnRewind"
+                android:layout_width="36dp"
+                android:layout_height="36dp"
+                android:src="@drawable/ic_replay_10"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                app:tint="@color/cv_text"
+                android:contentDescription="Retroceder 10 segundos" />
+
+            <!-- Play / Pause -->
+            <ImageButton
+                android:id="@+id/btnPlayPause"
+                android:layout_width="44dp"
+                android:layout_height="44dp"
+                android:src="@drawable/ic_pause"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                app:tint="@color/cv_cyan"
+                android:contentDescription="Play / Pausa" />
+
+            <!-- Adelantar 10s -->
+            <ImageButton
+                android:id="@+id/btnForward"
+                android:layout_width="36dp"
+                android:layout_height="36dp"
+                android:src="@drawable/ic_forward_10"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                app:tint="@color/cv_text"
+                android:contentDescription="Adelantar 10 segundos" />
+
+            <!-- Episodio siguiente -->
+            <ImageButton
+                android:id="@+id/btnNextEp"
+                android:layout_width="36dp"
+                android:layout_height="36dp"
+                android:src="@drawable/ic_skip_next"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                app:tint="@color/cv_muted"
+                android:contentDescription="Episodio siguiente" />
+
+            <!-- Volumen -->
+            <ImageButton
+                android:id="@+id/btnVolume"
+                android:layout_width="32dp"
+                android:layout_height="32dp"
+                android:src="@drawable/ic_volume_up"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                app:tint="@color/cv_text"
+                android:layout_marginStart="6dp"
+                android:contentDescription="Volumen" />
+
+            <!-- Tiempo actual / total -->
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:layout_marginStart="8dp">
+
+                <TextView
+                    android:id="@+id/tvCurrentTime"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="18:42"
+                    android:textColor="@color/cv_cyan"
+                    android:textSize="11sp"
+                    android:fontFamily="@font/share_tech_mono" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text=" / "
+                    android:textColor="@color/cv_muted"
+                    android:textSize="11sp"
+                    android:fontFamily="@font/share_tech_mono" />
+
+                <TextView
+                    android:id="@+id/tvTotalTime"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="24:00"
+                    android:textColor="@color/cv_muted"
+                    android:textSize="11sp"
+                    android:fontFamily="@font/share_tech_mono" />
+
+            </LinearLayout>
+
+            <!-- Badge calidad -->
+            <TextView
+                android:id="@+id/tvQualityBadge"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="1080p"
+                android:textColor="@color/cv_amber"
+                android:textSize="9sp"
+                android:fontFamily="@font/share_tech_mono"
+                android:background="@drawable/bg_quality_badge"
+                android:paddingStart="6dp"
+                android:paddingEnd="6dp"
+                android:paddingTop="2dp"
+                android:paddingBottom="2dp"
+                android:layout_marginEnd="8dp" />
+
+            <!-- Subtítulos -->
+            <ImageButton
+                android:id="@+id/btnSubtitles"
+                android:layout_width="30dp"
+                android:layout_height="30dp"
+                android:src="@drawable/ic_subtitles"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                app:tint="@color/cv_muted"
+                android:contentDescription="Subtítulos" />
+
+            <!-- Pantalla completa -->
+            <ImageButton
+                android:id="@+id/btnFullscreen"
+                android:layout_width="30dp"
+                android:layout_height="30dp"
+                android:src="@drawable/ic_fullscreen"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                app:tint="@color/cv_text"
+                android:layout_marginStart="4dp"
+                android:contentDescription="Pantalla completa" />
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+    <!-- ══ CONTENIDO BAJO EL PLAYER ══ -->
+    <LinearLayout
+        android:id="@+id/llBelowPlayer"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:orientation="vertical"
+        app:layout_constraintTop_toBottomOf="@id/playerView"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <!-- ── Panel URL ── -->
+        <LinearLayout
+            android:id="@+id/llUrlPanel"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:background="@color/cv_surface"
+            android:padding="10dp"
+            android:gravity="center_vertical">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="URL ›"
+                android:textColor="@color/cv_magenta"
+                android:textSize="11sp"
+                android:fontFamily="@font/share_tech_mono"
+                android:layout_marginEnd="10dp" />
+
+            <EditText
+                android:id="@+id/etVideoUrl"
+                android:layout_width="0dp"
+                android:layout_height="38dp"
+                android:layout_weight="1"
+                android:background="@drawable/bg_input"
+                android:hint="Pegar enlace del video (mp4, m3u8, mpd)..."
+                android:textColor="@color/cv_cyan"
+                android:textSize="11sp"
+                android:fontFamily="@font/share_tech_mono"
+                android:paddingStart="12dp"
+                android:paddingEnd="12dp"
+                android:inputType="textUri"
+                android:maxLines="1"
+                android:imeOptions="actionGo" />
+
+            <Button
+                android:id="@+id/btnLoadUrl"
+                android:layout_width="wrap_content"
+                android:layout_height="38dp"
+                android:text="CARGAR"
+                android:textColor="@color/cv_bg"
+                android:textSize="10sp"
+                android:fontFamily="@font/share_tech_mono"
+                android:backgroundTint="@color/cv_cyan"
+                android:paddingStart="14dp"
+                android:paddingEnd="14dp"
+                android:layout_marginStart="8dp" />
+
+        </LinearLayout>
+
+        <!-- Divisor -->
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="@color/cv_border" />
+
+        <!-- ── Mini-lista de episodios de la temporada actual ── -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="// EPISODIOS DE ESTA TEMPORADA"
+            android:textColor="@color/cv_muted"
+            android:textSize="10sp"
+            android:fontFamily="@font/share_tech_mono"
+            android:letterSpacing="0.12"
+            android:paddingStart="16dp"
+            android:paddingEnd="16dp"
+            android:paddingTop="12dp"
+            android:paddingBottom="8dp" />
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rvEpisodesMini"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:paddingStart="12dp"
+            android:paddingEnd="12dp"
+            android:paddingBottom="8dp"
+            android:clipToPadding="false"
+            app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager" />
+
+        <!-- ── Status bar ── -->
+        <LinearLayout
+            android:id="@+id/llStatusBar"
+            android:layout_width="match_parent"
+            android:layout_height="32dp"
+            android:orientation="horizontal"
+            android:background="@color/cv_surface"
+            android:gravity="center_vertical"
+            android:paddingStart="16dp"
+            android:paddingEnd="16dp">
+
+            <View
+                android:id="@+id/dotOnline"
+                android:layout_width="6dp"
+                android:layout_height="6dp"
+                android:background="@drawable/bg_dot_cyan"
+                android:layout_marginEnd="6dp" />
+
+            <TextView
+                android:id="@+id/tvStatusOnline"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="ONLINE"
+                android:textColor="@color/cv_muted"
+                android:textSize="9sp"
+                android:fontFamily="@font/share_tech_mono"
+                android:layout_marginEnd="16dp" />
+
+            <TextView
+                android:id="@+id/tvStatusBuffer"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="BUFFER · 14.2 MB/s"
+                android:textColor="@color/cv_muted"
+                android:textSize="9sp"
+                android:fontFamily="@font/share_tech_mono" />
+
+            <Space android:layout_width="0dp" android:layout_height="1dp" android:layout_weight="1" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="CYBERVAULT v0.1 // NO ADS"
+                android:textColor="@color/cv_magenta"
+                android:textSize="9sp"
+                android:fontFamily="@font/share_tech_mono" />
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

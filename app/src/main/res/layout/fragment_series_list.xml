@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    fragment_series_list.xml
+    Pantalla principal: lista de series con búsqueda
+    Cada serie se expande para mostrar temporadas
+-->
+<androidx.coordinatorlayout.widget.CoordinatorLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/cv_bg">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+
+        <!-- ══ BARRA DE BÚSQUEDA ══ -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:background="@color/cv_surface"
+            android:padding="12dp">
+
+            <EditText
+                android:id="@+id/etSearch"
+                android:layout_width="0dp"
+                android:layout_height="42dp"
+                android:layout_weight="1"
+                android:background="@drawable/bg_input"
+                android:hint="🔍  buscar serie o episodio..."
+                android:textColor="@color/cv_cyan"
+                android:textSize="12sp"
+                android:fontFamily="@font/share_tech_mono"
+                android:paddingStart="14dp"
+                android:paddingEnd="14dp"
+                android:inputType="text"
+                android:imeOptions="actionSearch"
+                android:maxLines="1" />
+
+        </LinearLayout>
+
+        <!-- Divisor -->
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="@color/cv_border" />
+
+        <!-- ══ LABEL SECCIÓN ══ -->
+        <TextView
+            android:id="@+id/tvSectionLabel"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="// MIS SERIES"
+            android:textColor="@color/cv_muted"
+            android:textSize="10sp"
+            android:fontFamily="@font/share_tech_mono"
+            android:letterSpacing="0.18"
+            android:paddingStart="16dp"
+            android:paddingEnd="16dp"
+            android:paddingTop="14dp"
+            android:paddingBottom="8dp" />
+
+        <!-- ══ LISTA DE SERIES ══ -->
+        <!--
+            Cada item es un SeriesGroup:
+            - Header clickeable (expande/colapsa)
+            - Sub-lista de temporadas
+            Usar ExpandableListView o RecyclerView con ConcatAdapter
+        -->
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rvSeriesList"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:clipToPadding="false"
+            android:paddingBottom="8dp"
+            app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager" />
+
+    </LinearLayout>
+
+    <!-- ══ FAB AGREGAR SERIES ══ -->
+    <com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton
+        android:id="@+id/fabAddSeries"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom|end"
+        android:layout_margin="20dp"
+        android:text="+ NUEVA SERIE"
+        android:textColor="@color/cv_bg"
+        android:textSize="11sp"
+        android:fontFamily="@font/share_tech_mono"
+        app:backgroundTint="@color/cv_magenta"
+        app:icon="@drawable/ic_add"
+        app:iconTint="@color/cv_bg" />
+
+</androidx.coordinatorlayout.widget.CoordinatorLayout>
